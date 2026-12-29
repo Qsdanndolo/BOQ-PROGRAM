@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BQ &amp; Material Schedule Generator — Kenya</title>
+  <link rel="stylesheet" href="style.css" />
+  <!-- Export Libraries: SheetJS (Excel) & jsPDF + AutoTable (PDF) -->
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.31/jspdf.plugin.autotable.min.js"></script>
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-logo">BQ</div>
+        <div>
+          <h1>BQ &amp; Material Schedule Generator</h1>
+          <p class="subtitle">Automated Construction Take-off &amp; Costing (KES)</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button class="btn btn-secondary" id="btnNewProject">New Project</button>
+        <button class="btn btn-primary" id="btnSaveProject">Save Project</button>
+      </div>
+    </div>
+    <nav class="tab-nav" aria-label="Main navigation">
+      <button class="tab-btn active" data-tab="inputs">1. Project Inputs</button>
+      <button class="tab-btn" data-tab="bq">2. Bill of Quantities</button>
+      <button class="tab-btn" data-tab="materials">3. Material Schedule</button>
+      <button class="tab-btn" data-tab="settings">4. Settings &amp; Rates</button>
+      <button class="tab-btn" data-tab="saved">5. Saved Projects</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- TAB 1: PROJECT INPUTS -->
+    <section id="tab-inputs" class="tab-panel active">
+      <div class="summary-strip" id="liveSummaryStrip">
+        <div class="kpi-card">
+          <span class="kpi-label">Net Walling Area</span>
+          <strong class="kpi-value" id="kpiNetWall">0.00 m²</strong>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">Total Voids (Doors/Win)</span>
+          <strong class="kpi-value" id="kpiVoids">0.00
